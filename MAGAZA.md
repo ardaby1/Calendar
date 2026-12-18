@@ -38,17 +38,40 @@ Bu adresler `fastlane/metadata/<dil>/privacy_url.txt` ve `support_url.txt` dosya
 ### Gerekenler
 
 - **Apple Developer Program** üyeliği, yılda 99 USD: <https://developer.apple.com/programs/enroll/>
-- **Mac ve Xcode.** Mac yoksa Codemagic gibi bir bulut derleme servisi kullanılabilir.
+- **Mac ve Xcode**, ya da Mac yoksa aşağıdaki GitHub ile otomatik derleme.
+
+### Mac olmadan: GitHub ile otomatik derleme
+
+`.github/workflows/ios.yml` iOS uygulamasını GitHub'ın Mac sunucularında derler ve TestFlight'a yükler. Her push'ta imzasız bir derleme yapılır; projenin derlendiği böylece kontrol edilir. Yükleme için bir kez şu hazırlığı yap:
+
+1. **Bundle ID'yi kaydet:** <https://developer.apple.com/account/resources/identifiers/list> → **+** → **App IDs** → **App** → açıklama `Takvimim`, Bundle ID **Explicit**: `com.takvimim.app`. Ek yetenek seçme, **Register**.
+2. **App Store Connect'te uygulamayı oluştur:** aşağıdaki "Adımlar" bölümünün 2. maddesi.
+3. **API anahtarı oluştur:** App Store Connect → **Users and Access → Integrations → App Store Connect API → Team Keys → +**. Ad `GitHub`, erişim **Admin** (imza sertifikasını otomatik oluşturabilmesi için gerekli). **Download** ile `.p8` dosyasını indir; yalnızca bir kez indirilebilir. Sayfadaki **Issuer ID** ve anahtarın **Key ID** değerini not al.
+4. **Team ID'yi bul:** <https://developer.apple.com/account> → **Membership details → Team ID** (10 karakter).
+5. **GitHub'a secret olarak ekle:** depoda **Settings → Secrets and variables → Actions → New repository secret**, şu dört kayıt:
+
+| Ad | Değer |
+|---|---|
+| `APP_STORE_CONNECT_KEY_ID` | Key ID |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID |
+| `APP_STORE_CONNECT_KEY` | `.p8` dosyasının tüm içeriği (`-----BEGIN PRIVATE KEY-----` satırları dahil). Not Defteri ile açıp kopyala. |
+| `APPLE_TEAM_ID` | Team ID |
+
+6. **Çalıştır:** depoda **Actions → iOS → Run workflow → Run workflow**. Yaklaşık 10–15 dakika sürer. Bitince derleme App Store Connect'te **TestFlight** sekmesinde görünür (Apple'ın işlemesi 5–30 dakika daha sürebilir). Oradan sürüm sayfasına ekleyip incelemeye gönder.
+
+Derleme numarası her çalıştırmada otomatik artar. Sürüm numarasını (`1.0`) değiştirmek için `ios/App/App.xcodeproj/project.pbxproj` içindeki `MARKETING_VERSION` değerini değiştir.
+
+Bu anahtar ve secret'lar yalnızca GitHub'da şifreli tutulur; depoya yazılmaz, iş akışı kaydında görünmez.
 
 ### Adımlar
 
-1. Mac'te projeyi aç ve çalıştır. Ayrıntılar `README.md` dosyasında, 2. ve 3. bölümlerde.
+1. Mac'te projeyi aç (Mac yoksa bu adımı ve 3. adımı atla; yüklemeyi yukarıdaki otomatik derleme yapar) ve çalıştır. Ayrıntılar `README.md` dosyasında, 2. ve 3. bölümlerde.
 2. <https://appstoreconnect.apple.com> → **Uygulamalar → + → Yeni Uygulama**.
    - Ad: `Takvimim: Akıllı Planlayıcı` (alınmışsa başka bir ad dene)
    - Birincil dil: Türkçe
    - Bundle ID: `com.takvimim.app` (Xcode'da değiştirdiysen onu)
    - SKU: `takvimim-1`
-3. Xcode'da **Product → Archive → Distribute App → App Store Connect → Upload**.
+3. Xcode'da **Product → Archive → Distribute App → App Store Connect → Upload** (ya da GitHub'da **Actions → iOS → Run workflow**).
 4. **Uygulama Bilgileri:** kategori **Üretkenlik**, ikinci kategori **Yaşam Tarzı**. Yaş sınırı anketinde her soruya "Hayır" de; sonuç 4+ olur.
 5. **App Privacy:** "Veri toplamıyoruz" (*Data Not Collected*) seç.
 6. **Sürüm sayfası:** her dil için `fastlane/metadata/<dil>/` içindeki metinleri ilgili alanlara kopyala. Dil eklemek için sağ üstteki dil menüsünü kullan.
