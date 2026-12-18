@@ -34,7 +34,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # macOS arm64 kuyruğu dolu olduğunda işler hiç başlamıyor; Intel havuzu daha boş.
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       WORKSPACE: ios/App/App.xcworkspace
