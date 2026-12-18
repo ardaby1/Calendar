@@ -64,7 +64,8 @@ Bu komut `www/` klasörünü üretir, iOS projesini günceller, CocoaPods'u kura
 >
 > • Gün, hafta, ay, yıl ve ajanda görünümleri; sürükleyerek taşı, alt kenardan çekerek süreyi uzat
 > • Türkçe hızlı ekleme: "yarın 14:00 dişçi @Kadıköy #sağlık !1" ya da "cumaya kadar rapor yaz 2 saat"
-> • Türkiye resmi tatilleri ve dini bayramlar takvimde hazır
+> • 200'den fazla ülkenin resmi tatilleri (dini bayramlar dahil) takvimde hazır
+> • 8 dil: Türkçe, English, Deutsch, Español, Français, Português, Русский, العربية
 > • Google veya Apple Takvim'den tek dokunuşla .ics aktarma, yedek alma ve geri yükleme
 > • Odak sayacı: bir görev seç, 15/25/50 dakika tek işe odaklan
 > • Haftalık rapor: tamamlanan işler, zamanının hangi takvime gittiği, üst üste iş bitirme serin
@@ -79,7 +80,8 @@ Bu komut `www/` klasörünü üretir, iOS projesini günceller, CocoaPods'u kura
 ## Bilmen gerekenler
 
 - **Apple Kuralı 4.2 (asgari işlevsellik):** Apple, bir web sitesini paketlemekten ibaret görünen uygulamaları reddedebilir. Bu riski azaltmak için uygulama tamamen çevrimdışı çalışır, verileri cihazda saklar, yerel bildirim gönderir ve kendi yerel yazı tipleriyle gelir. Ret gelirse sonraki adımlar şunlar olabilir: ana ekran widget'ı, iOS Takvim (EventKit) ile senkronizasyon ve iCloud yedekleme.
-- **Dini bayramlar 2025–2027 için girildi.** Sonraki yılların tarihleri Diyanet takvimi açıklanınca `src/index.html` içindeki `HREL` listesine eklenmeli. Sabit tatiller her yıl otomatik gelir.
+- **Resmi tatiller** `src/vendor/holidays.min.js` (date-holidays 3.39.2) ile her yıl ve her ülke için otomatik hesaplanır. Lisans: kod ISC, veriler CC BY-SA 4.0; uygulamada Ayarlar altında atıf var, App Store açıklamasına da eklenebilir.
+- **Diller** `src/i18n.js` içinde. Yeni dil eklemek için oradaki İngilizce bloğu kopyalayıp çevirin ve `index.html` içindeki `LANGS` listesine ekleyin. App Store Connect'te her dil için ayrı mağaza metni girilebilir.
 - **Veriler cihaza bağlıdır.** Uygulama silinirse kayıtlar da silinir. Cihazlar arası eşitleme (iCloud ya da hesap sistemi) sonraki sürüm için iyi bir hedef.
 - **Uygulama hâlâ bir web sayfası olarak da çalışır.** `src/index.html` dosyasını tarayıcıda açarsan veriler tarayıcıda saklanır. Uygulama içinde çalışırken cihaz depolamasını ve bildirimleri kendisi kullanır.
 - **Güncelleme döngüsü:** `src/index.html` dosyasını düzenle, `npm run ios` komutunu çalıştır, Xcode'da sürüm numarasını artır, sonra Archive ve Upload adımlarını tekrarla.

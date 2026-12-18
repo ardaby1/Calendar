@@ -9,4 +9,7 @@ html = html
   .replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link href="fonts/archivo.css" rel="stylesheet">');
 if (html.includes('fonts.googleapis.com')) throw new Error('Google Fonts bağlantısı kaldı');
 fs.writeFileSync(path.join(root, 'www/index.html'), html);
-console.log('www/index.html hazır');
+fs.copyFileSync(path.join(root, 'src/i18n.js'), path.join(root, 'www/i18n.js'));
+fs.mkdirSync(path.join(root, 'www/vendor'), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'src/vendor'))) fs.copyFileSync(path.join(root, 'src/vendor', f), path.join(root, 'www/vendor', f));
+console.log('www/ hazır: index.html, i18n.js, vendor/');
