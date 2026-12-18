@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Takvimim</string>
+    <string name="title_activity_main">Takvimim</string>
+    <string name="package_name">com.takvimim.app</string>
+    <string name="custom_url_scheme">com.takvimim.app</string>
+</resources>
