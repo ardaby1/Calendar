@@ -219,6 +219,7 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
 .kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;padding:6px 0}
 .kbd kbd{font:600 13px Archivo,sans-serif;background:var(--soft);border-radius:6px;padding:2px 8px;text-align:center}
 .attr{font-size:12px;color:var(--mut);margin:0}
+.lic{font-size:11px;color:var(--mut);white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin:8px 0 0}
 .wel h2{font-size:28px;line-height:1.1;text-align:center}
 .wel .lead{text-align:center;color:var(--mut);margin:-6px 0 4px}
 .feat{display:grid;gap:12px;margin:4px 0 6px}
@@ -457,6 +458,10 @@ details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;alig
       <div class="kbd"><kbd>← →</kbd><span data-i18n="kbNav"></span><kbd>T</kbd><span data-i18n="kbToday"></span><kbd>D W M Y J</kbd><span data-i18n="kbViews"></span><kbd>C</kbd><span data-i18n="create"></span><kbd>/</kbd><span data-i18n="qaLabel"></span><kbd>Enter</kbd><span data-i18n="kbOpen"></span></div>
     </details>
     <p class="attr" data-i18n="holAttr"></p>
+    <details id="licBox">
+      <summary data-i18n="licenses"></summary>
+      <pre class="lic" id="licTxt"></pre>
+    </details>
     <div class="acts"><button type="button" class="pri" id="mClose" data-i18n="close"></button></div>
   </form>
 </dialog>
@@ -1271,6 +1276,8 @@ async function start(d){
 }
 hot?.ready?hot.ready(start):start(hot?.data);
 }
+
+document.getElementById('licBox').addEventListener('toggle',e=>{const t=document.getElementById('licTxt');if(!e.target.open||t.textContent)return;fetch('lisanslar.txt').then(r=>r.ok?r.text():Promise.reject()).then(x=>t.textContent=x).catch(()=>t.textContent='Capacitor (MIT) · date-holidays (ISC, data CC BY-SA 4.0) · Archivo (SIL OFL 1.1)');});
 </script>
 </body>
 </html>

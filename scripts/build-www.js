@@ -12,4 +12,5 @@ fs.writeFileSync(path.join(root, 'www/index.html'), html);
 fs.copyFileSync(path.join(root, 'src/i18n.js'), path.join(root, 'www/i18n.js'));
 fs.mkdirSync(path.join(root, 'www/vendor'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'src/vendor'))) fs.copyFileSync(path.join(root, 'src/vendor', f), path.join(root, 'www/vendor', f));
-console.log('www/ hazır: index.html, i18n.js, vendor/');
+fs.copyFileSync(path.join(root, 'src/lisanslar.txt'), path.join(root, 'www/lisanslar.txt'));
+console.log('www/ hazır: index.html, i18n.js, vendor/, lisanslar.txt');
