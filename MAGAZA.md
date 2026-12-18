@@ -19,13 +19,19 @@ Klasör yapısı [fastlane](https://fastlane.tools) düzenindedir. İstersen ile
 
 Türkçe ve İngilizce dışındaki dillerde ekran görüntüsü yok. Mağazalar bu dillerde İngilizce görselleri gösterir.
 
-## Önce: gizlilik politikasını yayınla
+## Önce: gizlilik ve destek sayfalarını yayına al
 
-İki mağaza da herkese açık bir gizlilik politikası adresi ister.
+İki mağaza da herkese açık bir gizlilik politikası adresi ister; App Store ayrıca bir destek adresi ister. Sayfalar `docs/` klasöründe hazır, iletişim e-postası yazılı.
 
-1. `www/gizlilik.html` içindeki `[iletişim e-posta adresin]` yazısını kendi e-posta adresinle değiştir.
-2. Sayfayı herkese açık bir yerde yayınla. En kolayı GitHub Pages: depoda **Settings → Pages** bölümünden yayını aç. Adres `https://KULLANICIADIN.github.io/takvimim/www/gizlilik.html` gibi olur.
-3. Bu adresi iki mağazada da "Gizlilik politikası URL'si" alanına yaz.
+GitHub'da bir kez şunu yap: depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch**, dal **main**, klasör **/docs**, **Save**. Birkaç dakika sonra sayfalar şu adreslerde açılır:
+
+| Sayfa | Adres |
+|---|---|
+| Destek (Türkçe ve İngilizce) | https://ardaby1.github.io/Calendar/ |
+| Gizlilik politikası (Türkçe) | https://ardaby1.github.io/Calendar/gizlilik.html |
+| Privacy policy (English) | https://ardaby1.github.io/Calendar/privacy.html |
+
+Bu adresler `fastlane/metadata/<dil>/privacy_url.txt` ve `support_url.txt` dosyalarına da yazıldı. Google Play'de gizlilik politikası alanına Türkçe adresi ya da İngilizce adresi yazabilirsin.
 
 ## App Store (iPhone ve iPad)
 
