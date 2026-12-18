@@ -12,7 +12,7 @@ Takvimim, web teknolojisiyle yazılmış ve [Capacitor](https://capacitorjs.com)
 | `android/` | Android Studio projesi. |
 | `resources/` | 1024×1024 uygulama ikonu ve açılış ekranı. İkonlar bunlardan üretildi. |
 
-Uygulamada veriler cihazda saklanır (Capacitor Preferences). Hatırlatmalar yerel bildirimle gönderilir (Capacitor Local Notifications). Sunucu ya da hesap yoktur.
+Uygulamada veriler cihazda saklanır (Capacitor Preferences). Hatırlatmalar ve odak sayacı yerel bildirimle gönderilir (Local Notifications). Dışa aktarma ve yedek, iOS paylaşım menüsüyle yapılır (Filesystem ve Share). Sürüklemede titreşim geri bildirimi verilir (Haptics). Sunucu ya da hesap yoktur.
 
 ## 1. Gerekenler
 
@@ -62,13 +62,16 @@ Bu komut `www/` klasörünü üretir, iOS projesini günceller, CocoaPods'u kura
 **Açıklama:**
 > Takvimim, takvimini ve yapılacaklarını tek yerde toplar. En önemli özelliği **Akıllı planla**: saati belli olmayan görevlerini önceliğine, süresine ve son tarihine göre takvimindeki boşluklara yerleştirir. Önce planı sana gösterir, sen onaylamadan hiçbir şeyi değiştirmez.
 >
-> • Gün, hafta, ay, yıl ve ajanda görünümleri
-> • Türkçe hızlı ekleme: "yarın 14:00 dişçi #sağlık !1" ya da "cumaya kadar rapor yaz 2 saat"
-> • Yüksek, orta ve düşük öncelik; son tarih ve süre
-> • Renkli takvimler: Kişisel, İş, Aile, Sağlık, Okul
-> • Tekrar eden etkinlikler ve hatırlatmalar
-> • Aylık ve yıllık hedefler
-> • Sürükle-bırak ve geri al
+> • Gün, hafta, ay, yıl ve ajanda görünümleri; sürükleyerek taşı, alt kenardan çekerek süreyi uzat
+> • Türkçe hızlı ekleme: "yarın 14:00 dişçi @Kadıköy #sağlık !1" ya da "cumaya kadar rapor yaz 2 saat"
+> • Türkiye resmi tatilleri ve dini bayramlar takvimde hazır
+> • Google veya Apple Takvim'den tek dokunuşla .ics aktarma, yedek alma ve geri yükleme
+> • Odak sayacı: bir görev seç, 15/25/50 dakika tek işe odaklan
+> • Haftalık rapor: tamamlanan işler, zamanının hangi takvime gittiği, üst üste iş bitirme serin
+> • Günün özeti: sabah ne kadar boş zamanın olduğunu ve öne çıkan işleri gösterir
+> • Yüksek, orta ve düşük öncelik; son tarih, süre, "yarına ertele"
+> • Kendi takvimlerini ve renklerini oluştur; tekrar eden etkinliklerde "yalnızca bu" ya da "tümü"
+> • Hatırlatmalar, aylık ve yıllık hedefler, geri al
 > • Hesap gerekmez, reklam yok. Verilerin yalnızca cihazında kalır.
 
 **Anahtar kelimeler (100 karakter):** takvim,ajanda,planlayıcı,yapılacaklar,görev,hatırlatıcı,hedef,öncelik,zaman,plan,günlük
@@ -76,7 +79,18 @@ Bu komut `www/` klasörünü üretir, iOS projesini günceller, CocoaPods'u kura
 ## Bilmen gerekenler
 
 - **Apple Kuralı 4.2 (asgari işlevsellik):** Apple, bir web sitesini paketlemekten ibaret görünen uygulamaları reddedebilir. Bu riski azaltmak için uygulama tamamen çevrimdışı çalışır, verileri cihazda saklar, yerel bildirim gönderir ve kendi yerel yazı tipleriyle gelir. Ret gelirse sonraki adımlar şunlar olabilir: ana ekran widget'ı, iOS Takvim (EventKit) ile senkronizasyon ve iCloud yedekleme.
+- **Dini bayramlar 2025–2027 için girildi.** Sonraki yılların tarihleri Diyanet takvimi açıklanınca `src/index.html` içindeki `HREL` listesine eklenmeli. Sabit tatiller her yıl otomatik gelir.
 - **Veriler cihaza bağlıdır.** Uygulama silinirse kayıtlar da silinir. Cihazlar arası eşitleme (iCloud ya da hesap sistemi) sonraki sürüm için iyi bir hedef.
 - **Uygulama hâlâ bir web sayfası olarak da çalışır.** `src/index.html` dosyasını tarayıcıda açarsan veriler tarayıcıda saklanır. Uygulama içinde çalışırken cihaz depolamasını ve bildirimleri kendisi kullanır.
 - **Güncelleme döngüsü:** `src/index.html` dosyasını düzenle, `npm run ios` komutunu çalıştır, Xcode'da sürüm numarasını artır, sonra Archive ve Upload adımlarını tekrarla.
 - **Android (Google Play):** `npm run android` komutu Android Studio'yu açar. Play Console hesabı bir kerelik 25 USD'dir.
+
+## Yol haritası: sonraki sürümler
+
+Bunlar web kodu ile yapılamayan, yerel (Swift/Kotlin) ya da sunucu gerektiren özellikler. Önem sırasına göre:
+
+1. **Cihazlar arası eşitleme** (iCloud ya da hesap sistemi): telefon ve bilgisayarda aynı takvim.
+2. **Ana ekran ve kilit ekranı widget'ı**: bugünün etkinlikleri ve sıradaki görev. Apple'ın 4.2 kuralına karşı da en güçlü kanıt.
+3. **iPhone Takvim'i ve Google Takvim ile canlı eşitleme** (EventKit / Google Calendar API): tek seferlik aktarmanın ötesinde.
+4. **Paylaşılan takvimler ve davetler**: aile ve ekip için.
+5. **Siri kısayolları ve Apple Watch**.
