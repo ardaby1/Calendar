@@ -1,0 +1,1 @@
+İlk sürüm: Akıllı planla, 8 dilde yazarak ekleme, 200’den fazla ülkenin resmi tatilleri, odak sayacı ve haftalık rapor.

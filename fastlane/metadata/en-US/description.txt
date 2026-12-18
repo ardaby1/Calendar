@@ -1,0 +1,17 @@
+Takvimim brings your calendar and your to-do list together. Its key feature is Smart plan: it takes tasks that have no time yet and fits them into the free slots in your calendar by priority, duration and due date. It shows you the plan first and changes nothing until you approve.
+
+• Day, week, month, year and agenda views; drag to move, pull the bottom edge to change the length
+• Type to add: “tomorrow 2pm dentist @Downtown #health !1” or “write report by Friday 2h”
+• Public holidays for more than 200 countries
+• 8 languages: English, Türkçe, Deutsch, Español, Français, Português, Русский, العربية
+• Import .ics from Google or Apple Calendar, back up and restore
+• Focus timer: pick a task and focus on it for 15, 25 or 50 minutes
+• Weekly report: tasks done, where your time went, your streak
+• Daily summary: how much free time you have today and what matters most
+• High, medium and low priority; due dates, durations, “move to tomorrow”
+• Your own calendars and colours; “this event only” or “all repeats” for recurring events
+• Reminders, monthly and yearly goals, undo
+
+No account, no ads. Your data stays on your device.
+
+Public holiday data: date-holidays (CC BY-SA 4.0).

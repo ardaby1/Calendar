@@ -1,0 +1,1 @@
+agenda,calendrier,planificateur,tâches,todo,rappel,objectifs,priorité,jours fériés,concentration

@@ -1,0 +1,17 @@
+Takvimim reúne tu calendario y tu lista de tareas. Su función estrella es el plan inteligente: coloca las tareas sin hora en los huecos libres de tu calendario según prioridad, duración y fecha límite. Primero te muestra el plan y no cambia nada sin tu aprobación.
+
+• Vistas de día, semana, mes, año y agenda; arrastra para mover y estira el borde para cambiar la duración
+• Añadir escribiendo: “mañana 14:00 dentista @Centro #salud !1” o “informe hasta el viernes 2 h”
+• Festivos de más de 200 países
+• 8 idiomas: Español, English, Türkçe, Deutsch, Français, Português, Русский, العربية
+• Importa .ics de Google o Apple Calendar, copia de seguridad y restauración
+• Temporizador de concentración de 15, 25 o 50 minutos
+• Informe semanal: tareas hechas, en qué se fue tu tiempo, tu racha
+• Resumen del día: tu tiempo libre y lo más importante
+• Prioridades, fechas límite, duración, “pasar a mañana”
+• Tus propios calendarios y colores; “solo este” o “todos” en eventos repetidos
+• Recordatorios, metas mensuales y anuales, deshacer
+
+Sin cuenta ni anuncios. Tus datos se quedan en tu dispositivo.
+
+Datos de festivos: date-holidays (CC BY-SA 4.0).

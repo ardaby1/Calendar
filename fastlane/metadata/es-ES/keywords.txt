@@ -1,0 +1,1 @@
+calendario,agenda,planificador,tareas,pendientes,recordatorio,metas,prioridad,festivos,enfoque

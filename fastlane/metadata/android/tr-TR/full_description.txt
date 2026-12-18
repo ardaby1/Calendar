@@ -1,0 +1,17 @@
+Takvimim, takvimini ve yapılacaklarını tek yerde toplar. En önemli özelliği Akıllı planla: saati belli olmayan görevlerini önceliğine, süresine ve son tarihine göre takvimindeki boşluklara yerleştirir. Önce planı sana gösterir; sen onaylamadan hiçbir şeyi değiştirmez.
+
+• Gün, hafta, ay, yıl ve ajanda görünümleri; sürükleyerek taşı, alt kenardan çekerek süreyi uzat
+• Yazarak ekle: “yarın 14:00 dişçi @Kadıköy #sağlık !1” ya da “cumaya kadar rapor yaz 2 saat”
+• 200’den fazla ülkenin resmi tatilleri, dini bayramlar dahil
+• 8 dil: Türkçe, English, Deutsch, Español, Français, Português, Русский, العربية
+• Google veya Apple Takvim’den .ics aktarma, yedek alma ve geri yükleme
+• Odak sayacı: bir görev seç, 15, 25 ya da 50 dakika tek işe odaklan
+• Haftalık rapor: tamamlanan işler, zamanının hangi takvime gittiği, üst üste iş bitirme serin
+• Günün özeti: sabah ne kadar boş zamanın olduğunu ve öne çıkan işleri gösterir
+• Yüksek, orta, düşük öncelik; son tarih, süre, “yarına ertele”
+• Kendi takvimlerin ve renklerin; tekrar eden etkinliklerde “yalnızca bu” ya da “tümü”
+• Hatırlatmalar, aylık ve yıllık hedefler, geri al
+
+Hesap gerekmez, reklam yok. Verilerin yalnızca cihazında kalır.
+
+Resmi tatil verileri: date-holidays (CC BY-SA 4.0).

@@ -1,0 +1,1 @@
+Première version : plan intelligent, ajout en tapant dans 8 langues, jours fériés de plus de 200 pays, minuteur et bilan hebdomadaire.

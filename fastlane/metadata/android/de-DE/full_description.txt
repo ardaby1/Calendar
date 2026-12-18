@@ -1,0 +1,17 @@
+Takvimim vereint Kalender und Aufgabenliste. Das Herzstück ist „Smart planen“: Aufgaben ohne feste Uhrzeit werden nach Priorität, Dauer und Frist auf freie Lücken im Kalender verteilt. Sie sehen den Plan zuerst; nichts ändert sich ohne Ihre Zustimmung.
+
+• Tag, Woche, Monat, Jahr und Terminliste; per Ziehen verschieben, am unteren Rand die Dauer ändern
+• Eintippen: „morgen 14:00 Zahnarzt @Mitte #Gesundheit !1“ oder „Bericht bis Freitag 2 Std“
+• Feiertage für über 200 Länder
+• 8 Sprachen: Deutsch, English, Türkçe, Español, Français, Português, Русский, العربية
+• .ics-Import aus Google oder Apple Kalender, Sicherung und Wiederherstellung
+• Fokus-Timer: 15, 25 oder 50 Minuten an einer Aufgabe
+• Wochenbericht: Erledigtes, wohin Ihre Zeit ging, Ihre Serie
+• Tagesüberblick: freie Zeit und das Wichtigste des Tages
+• Prioritäten, Fristen, Dauer, „auf morgen verschieben“
+• Eigene Kalender und Farben; bei Serien „nur dieser“ oder „alle“
+• Erinnerungen, Monats- und Jahresziele, Rückgängig
+
+Kein Konto, keine Werbung. Ihre Daten bleiben auf Ihrem Gerät.
+
+Feiertagsdaten: date-holidays (CC BY-SA 4.0).

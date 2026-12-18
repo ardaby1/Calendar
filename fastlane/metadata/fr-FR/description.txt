@@ -1,0 +1,17 @@
+Takvimim réunit votre agenda et votre liste de tâches. Sa fonction phare, le plan intelligent, place les tâches sans horaire dans vos créneaux libres selon leur priorité, leur durée et leur échéance. Il vous montre d’abord le plan et ne change rien sans votre accord.
+
+• Vues jour, semaine, mois, année et planning ; glissez pour déplacer, tirez le bord pour changer la durée
+• Ajout en tapant : « demain 14h dentiste @Centre #santé !1 » ou « rapport avant vendredi 2 heures »
+• Jours fériés de plus de 200 pays
+• 8 langues : Français, English, Türkçe, Deutsch, Español, Português, Русский, العربية
+• Import .ics depuis Google Agenda ou Apple Calendrier, sauvegarde et restauration
+• Minuteur de concentration de 15, 25 ou 50 minutes
+• Bilan de la semaine : tâches faites, où est passé votre temps, votre série
+• Résumé du jour : votre temps libre et l’essentiel
+• Priorités, échéances, durées, « reporter à demain »
+• Vos agendas et couleurs ; « cet événement » ou « toutes les répétitions »
+• Rappels, objectifs du mois et de l’année, annulation
+
+Sans compte ni publicité. Vos données restent sur votre appareil.
+
+Données des jours fériés : date-holidays (CC BY-SA 4.0).

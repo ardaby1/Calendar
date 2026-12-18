@@ -10,9 +10,12 @@ Takvimim, web teknolojisiyle yazılmış ve [Capacitor](https://capacitorjs.com)
 | `www/` | `npm run build` ile üretilir. Uygulamanın içine giren dosyalar: yerel yazı tipleri ve `gizlilik.html`. |
 | `ios/` | Xcode projesi. |
 | `android/` | Android Studio projesi. |
+| `fastlane/` | App Store ve Google Play için mağaza metinleri (8 dil) ve ekran görüntüleri. |
 | `resources/` | 1024×1024 uygulama ikonu ve açılış ekranı. İkonlar bunlardan üretildi. |
 
 Uygulamada veriler cihazda saklanır (Capacitor Preferences). Hatırlatmalar ve odak sayacı yerel bildirimle gönderilir (Local Notifications). Dışa aktarma ve yedek, iOS paylaşım menüsüyle yapılır (Filesystem ve Share). Sürüklemede titreşim geri bildirimi verilir (Haptics). Sunucu ya da hesap yoktur.
+
+> **Mağazaya yükleme için hazır ekran görüntüleri, 8 dilde mağaza metinleri ve adım adım rehber: [`MAGAZA.md`](MAGAZA.md).**
 
 ## 1. Gerekenler
 
