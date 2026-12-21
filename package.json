@@ -5,6 +5,7 @@
   "description": "Takvimim: akıllı planlamalı kişisel takvim",
   "scripts": {
     "build": "node scripts/build-www.js",
+    "web": "node scripts/build-www.js && node scripts/build-web.js",
     "ios": "npm run build && npx cap sync ios && npx cap open ios",
     "android": "npm run build && npx cap sync android && npx cap open android",
     "icons": "npx @capacitor/assets generate --iconBackgroundColor '#c1121f' --splashBackgroundColor '#ffffff' --splashBackgroundColorDark '#131316'"
