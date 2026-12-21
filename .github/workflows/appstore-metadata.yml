@@ -1,0 +1,72 @@
+# App Store metinlerini (8 dil) ve ekran görüntülerini App Store Connect'e yükler.
+# Elle çalıştırılır: Actions → "App Store metinleri" → Run workflow.
+# iOS derlemesiyle aynı 4 gizli bilgiyi (secret) kullanır. İncelemeye GÖNDERMEZ;
+# son kontrolü ve "İncelemeye gönder" düğmesini App Store Connect'te sen yaparsın.
+name: App Store metinleri
+
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Ekran görüntülerini de yükle (eskileri silinip yenileri konur)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FASTLANE_OPT_OUT_USAGE: "1"
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: fastlane kur
+        run: gem install fastlane --no-document
+
+      - name: Anahtarı ve klasörleri hazırla
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+        run: |
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY" ]; then
+            echo "::error::App Store Connect secret'ları eksik. MAGAZA.md'deki adımlara bak."; exit 1
+          fi
+          jq -n --arg id "$ASC_KEY_ID" --arg iss "$ASC_ISSUER_ID" --arg key "$ASC_KEY" \
+            '{key_id:$id, issuer_id:$iss, key:$key, in_house:false}' > "$RUNNER_TEMP/asc.json"
+          # fastlane/metadata içindeki android klasörü iOS'a gitmesin
+          mkdir -p "$RUNNER_TEMP/meta"
+          for d in fastlane/metadata/*/; do
+            n=$(basename "$d"); [ "$n" = android ] && continue
+            cp -r "$d" "$RUNNER_TEMP/meta/$n"
+          done
+          ls "$RUNNER_TEMP/meta"
+
+      - name: App Store Connect'e yükle
+        run: |
+          SHOTS=true; [ "${{ inputs.screenshots }}" = "false" ] && SHOTS=false
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/asc.json" \
+            --app_identifier com.takvimim.app \
+            --platform ios \
+            --metadata_path "$RUNNER_TEMP/meta" \
+            --screenshots_path fastlane/screenshots \
+            --skip_screenshots $([ "$SHOTS" = true ] && echo false || echo true) \
+            --overwrite_screenshots true \
+            --skip_binary_upload true \
+            --skip_app_version_update false \
+            --copyright "$(date +%Y) Takvimim" \
+            --primary_category PRODUCTIVITY \
+            --secondary_category LIFESTYLE \
+            --submit_for_review false \
+            --run_precheck_before_submit false \
+            --force true

@@ -58,6 +58,7 @@ Bu adresler `fastlane/metadata/<dil>/privacy_url.txt` ve `support_url.txt` dosya
 | `APPLE_TEAM_ID` | Team ID |
 
 6. **Çalıştır:** depoda **Actions → iOS → Run workflow → Run workflow**. Yaklaşık 10–15 dakika sürer. Bitince derleme App Store Connect'te **TestFlight** sekmesinde görünür (Apple'ın işlemesi 5–30 dakika daha sürebilir). Oradan sürüm sayfasına ekleyip incelemeye gönder.
+7. **Metinler ve ekran görüntüleri:** **Actions → App Store metinleri → Run workflow**. 8 dildeki ad, alt başlık, açıklama, anahtar kelimeler, gizlilik/destek adresleri, kategori (Verimlilik) ve 24 ekran görüntüsü App Store Connect'e kendiliğinden yazılır. İncelemeye göndermez.
 
 Derleme numarası her çalıştırmada otomatik artar. Sürüm numarasını (`1.0`) değiştirmek için `ios/App/App.xcodeproj/project.pbxproj` içindeki `MARKETING_VERSION` değerini değiştir.
 
